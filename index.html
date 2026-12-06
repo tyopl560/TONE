@@ -1,12 +1,16 @@
-<!DOCTYPE html>
+```html <!DOCTYPEhtml>
 <html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ร้านจำหน่ายไอดีเกม</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body>
-    <div id="product-list"></div>
+<body class="bg-gray-900 text-white">
+    <div id="app" class="p-4">
+        <h1 class="text-2xl font-bold mb-4">รายการสินค้า</h1>
+        <div id="product-list" class="grid grid-cols-1 gap-4"></div>
+    </div>
 
     <script>
         const FIREBASE_DB_URL = "https://tone-b011f-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -24,9 +28,7 @@
                 const data = await res.json();
                 if (data) {
                     localStorage.setItem('tone_products', JSON.stringify(Object.values(data)));
-                    if (typeof renderProducts === 'function') {
-                        renderProducts();
-                    }
+                    renderProducts();
                 }
             } catch (err) {
                 console.error("Sync error:", err);
@@ -44,9 +46,9 @@
             }
 
             container.innerHTML = products.map(p => `
-                <div>
-                    <h3>${p.name || 'ไม่มีชื่อ'}</h3>
-                    <p>ราคา: ${p.price || 0} บาท</p>
+                <div class="bg-gray-800 p-4 rounded shadow">
+                    <h3 class="font-bold text-lg">${p.name || 'ไม่มีชื่อ'}</h3>
+                    <p class="text-green-400">ราคา: ${p.price || 0} บาท</p>
                 </div>
             `).join('');
         }
