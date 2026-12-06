@@ -1,4 +1,29 @@
-```html
+const FIREBASE_DB_URL = "https://console.firebase.google.com/project/tone-b011f/database/tone-b011f-default-rtdb/data/~2F?fb_gclid=Cj0KCQiArNTYBhCTARIsAFDons_EK3gUNrH37_pu7zUnAYjHbiOSRd3PHW9N9w9x_rUTkjOSpB3lP7oaAiBFEALw_wcB&fb_utm_campaign=Cloud-SS-DR-Firebase-FY26-global-gsem-1713590&fb_utm_content=text-ad&fb_utm_medium=cpc&fb_utm_source=google&fb_utm_term=KW_firebase"
+
+async function syncProducts(actionType = 'sync', productData = null) {
+  try {
+    if (actionType === 'add' || actionType === 'delete') {
+      await fetch(`${FIREBASE_DB_URL}/products.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(productData)
+      });
+    }
+    const res = await fetch(`${FIREBASE_DB_URL}/products.json`);
+    const data = await res.json();
+    if (data) {
+      localStorage.setItem('tone_products', JSON.stringify(Object.values(data)));
+      if (typeof renderProducts === 'function') {
+        renderProducts();
+      }
+    }
+  } catch (err) {
+    console.error("Sync error:", err);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => syncProducts('sync'));
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
